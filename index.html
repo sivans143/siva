@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <title>Finance Tracker - A Personal Finance App</title>
+
+  <!-- Icons & CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/vfs_fonts.js"></script>
+
+  <!-- 🔐 LOGIN CHECK (ONLY ONE – IMPORTANT) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.replace("login.html");
+      }
+    });
+  </script>
+</head>
+
+<body>
+
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- NAVBAR -->
+  <nav role="navigation" id="mainNav">
+    <div class="navbar">
+      <a href="#" class="logo"><i class="fas fa-chart-line"></i> Finance Tracker</a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#tracker">Use Tracker</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#invite">Community</a></li>
+        <li><a href="./support.html">Support</a></li>
+      </ul>
+
+      <!-- Search -->
+      <div class="search-container">
+        <div class="search-bar">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" placeholder="Search" class="search-input" />
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="buttons">
+        <a href="./login.html" class="btn-head" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i> Log In
+        </a>
+
+        <a href="./sign-up.html" class="btn-head" id="signupBtn">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </a>
+
+        <button class="btn-head" id="logoutBtn" onclick="logout()" style="display:none;">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <section class="section-box">
+      <div class="main-landing">
+        <div class="content">
+          <h1 class="under-welcome-h1">Take Control of Your Finances</h1>
+          <p class="under-welcome-p">
+            Track your income and expenses effortlessly.
+          </p>
+        </div>
+        <div class="under-welcome-image">
+          <img src="makeme.png" alt="Power Finance" />
+        </div>
+      </div>
+    </section>
+
+    <div class="arrow">
+      <a href="#tracker" class="scroll-link"><span></span></a>
+    </div>
+
+    <!-- TRACKER -->
+    <section class="main-content" id="tracker">
+      <div class="head-text">
+        <h1>Access Your Personal Finance Tracker</h1>
+        <div class="under-head-text"></div>
+      </div>
+
+      <div class="tracker-part">
+
+        <!-- BALANCE -->
+        <div class="tracker-balance">
+          Current Balance:
+          <span id="balance" class="current-balance">₹0.00</span>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="currency-filter">
+          <div class="filter-left">
+            <label for="currency">Select Currency:</label>
+            <select id="currency" onchange="updateBalance()">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="INR" selected>INR</option>
+            </select>
+          </div>
+
+          <div class="filter-right">
+            <label class="date-box">Choose Date:</label>
+            <input type="date" id="date" />
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="transaction-form">
+          <input type="text" id="description" placeholder="Description" />
+          <input type="number" id="amount" placeholder="Amount" />
+          <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button onclick="addTransaction()">Add Transaction</button>
+          <button onclick="handleDownload()">Export</button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-part">
+          <table id="transaction-table">
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Type</th>
+              <th>Action</th>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+    </section>
+    <section class="how-it-works" id="how-it-works">
+      <div class="head-text">
+        <h1>How it works</h1>
+        <div class="under-head-text"></div>
+      </div> <br />
+      <div class="working-content">
+        <div class="left-working">
+          <h5 class="working-head"> Experience the power of <span class="text-lightBlue">Personal Finance
+              Tracker</span> </h5>
+          <ul class="ul-items">
+            <li class="check-list-items"> <i data-feather="check" class="feather icon-check"></i>
+              <span>Track effortlessly</span>
+            </li>
+            <li class="check-list-items"> <i data-feather="check" class="feather icon-check"></i>
+              <span>Control transactions</span>
+            </li>
+            <li class="check-list-items"> <i data-feather="check" class="feather icon-check"></i>
+              <span>Customize currencies</span>
+            </li>
+            <li class="check-list-items"> <i class="icon-check" data-feather="check"></i> <span>Edit with
+                ease</span> </li>
+            <li class="check-list-items"> <i data-feather="check" class="feather icon-check"></i>
+              <span>Real-time balance</span>
+            </li>
+            <li class="check-list-items"> <i data-feather="check" class="feather icon-check"></i>
+              <span>Secure data protection</span>
+            </li>
+          </ul> <a href="./sign-up.html" class="sign-up-button-btn">Sign Up Now</a>
+        </div>
+        <div class="right-working-image"> <img src="how-it-works.png" target="_self" alt="Power Finance" />
+        </div>
+      </div>
+    </section> <!-- Invite Section -->
+    <section class="invite-section" id="invite">
+      <div class="head-text">
+        <h1>Community Invite</h1>
+        <div class="under-head-text"></div>
+      </div> <br />
+      <div class="invite-container">
+        <div class="invite-card">
+          <div class="invite-header">
+            <h2>Join our community</h2>
+          </div>
+          <div class="invite-content">
+            <div class="email-invite"> <input type="email" id="invite-email" placeholder="Enter an email address"
+                class="email-input" /> <button onclick="sendEmailInvite()" class="send-invite-btn"> Send invite
+              </button> </div>
+            <div class="social-share"> <button onclick="shareOnLinkedIn()" class="linkedin-share-btn"> <i
+                  class="fab fa-linkedin-in"></i> Share </button> <button onclick="shareOnTwitter()"
+                class="twitter-share-btn"> <i class="fab fa-twitter"></i> Tweet </button> </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+  </main>
+  <footer role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo"> <i class="fas fa-chart-line"></i>
+            <h3>Finance Tracker</h3>
+          </div>
+          <p class="footer-description"> Take control of your finances with our comprehensive personal finance
+            tracking tool. Manage your income, expenses, and financial goals effortlessly. </p>
+          <div class="social-links"> <a href="https://github.com/neeraj542/Personal-Finance-Tracker" target="_blank"
+              rel="noopener noreferrer" class="social-link"><i class="fab fa-github"></i></a> <a href="#"
+              class="social-link"><i class="fab fa-linkedin"></i></a> <a href="#" class="social-link"><i
+                class="fab fa-twitter"></i></a> <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#tracker">Use Tracker</a></li>
+            <li><a href="#how-it-works">How it Works</a></li>
+            <li><a href="#invite">Community</a></li>
+            <li><a href="./support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> support@financetracker.com</p>
+            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-map-marker-alt"></i> New York, NY</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2025 Finance Tracker. All rights reserved.</p>
+          <p class="developer-credit">Created by <strong>Neeraj Meena</strong> - Full Stack MERN Developer</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ICONS -->
+  <script>
+    feather.replace();
+  </script>
+
+  <!-- MAIN SCRIPT -->
+  <script src="script.js"></script>
+
+  <!-- 🔧 INITIALIZE BALANCE + NAVBAR -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 🔥 THIS FIXES BALANCE NOT SHOWING
+      updateBalance();
+
+      // Navbar buttons
+      if (localStorage.getItem("isLoggedIn") === "true") {
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("signupBtn").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+      }
+    });
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+
+</html>
